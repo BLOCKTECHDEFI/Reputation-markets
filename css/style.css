@@ -1,0 +1,281 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── PAGE SHELL ── */
+#desktop-guard {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  color: white;
+  z-index: 99999;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: "Inria Sans", sans-serif;
+}
+
+.guard-content h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #e2e2e2;
+}
+
+body.locked {
+  overflow: hidden;
+}
+.page-container {
+  width: 100%;
+  margin: 0 auto;
+  min-height: 100vh;
+  overflow-x: hidden;
+  /* border: 5px solid yellow;  */
+}
+/* Landing page */
+
+.landing-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background-image: url("../img/marketplacesneakpic.png");
+  background-repeat: no-repeat;
+  background-position: center;
+
+  background-size: cover;
+
+  background-color: #391851;
+}
+
+.grid-box {
+  display: grid;
+  min-height: 100vh;
+  width: 100%;
+
+  grid-template-columns: 1fr 1fr 1.43fr;
+  grid-template-rows: 0.8fr 0.7fr 1fr 1fr 0.3fr;
+}
+
+.form-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  grid-column: 2;
+  justify-content: center;
+}
+
+.grid1 {
+  /* background-color: rgb(124, 44, 117); */
+}
+.grid2 {
+  /* background-color: red; */
+  display: grid;
+  justify-items: end;
+  align-items: flex-end;
+}
+.logo-box {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+.logo-box img {
+  width: 70px;
+}
+.rep-markets {
+  font-family: "Russo One", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+
+  color: rgba(255, 255, 255, 0.56);
+
+  white-space: nowrap;
+  margin: 0;
+}
+.grid3 {
+  /* background-color: yellow; */
+}
+.grid4 {
+  /* background-color: goldenrod; */
+}
+.grid5 {
+  /* background-color: peachpuff; */
+}
+.grid6 {
+  /* background-color: rgb(193, 17, 209); */
+  display: grid;
+  align-items: end;
+}
+.grid6 p {
+  font-family: "Inter", sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 11px;
+
+  color: #ffffff;
+
+  margin: 0;
+  padding: 0;
+}
+.grid7 {
+  /* background-color: greenyellow; */
+  grid-column: 2;
+  grid-row: 4;
+  /* justify-items: s; */
+  grid-column: 2 / span 2;
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr 1fr 1fr;
+  /* border: 5px solid yellow; */
+  /* margin: 0 350px; */
+}
+.form-grid {
+  /* background-color: red; */
+  display: grid;
+  grid-column: 1fr;
+  grid-template-rows: 4 (1fr);
+  grid-column: 2;
+  justify-items: center;
+}
+.grid8 {
+  grid-column: 1;
+  grid-row: 4;
+  align-self: end;
+  justify-self: center;
+}
+
+/* Submit button */
+.waitlist-submit-btn {
+  width: 120px;
+  height: 30px;
+  background: #b881dd;
+  border-radius: 5px;
+  border: none;
+  color: #ffffff;
+  font-family: "Inria Sans", Arial, sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+
+  will-change: transform;
+  backface-visibility: hidden;
+
+  transition:
+    transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow 0.15s ease-out;
+}
+
+.waitlist-submit-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.waitlist-submit-btn:active {
+  transform: scale(0.95);
+  transition: transform 0.05s;
+}
+#user-email {
+  width: 230px;
+  font-family: "Inria Sans", sans-serif;
+  font-size: 10px;
+  color: white;
+  padding: 5px 5px;
+  background: #090b0f;
+  border: 1px solid rgba(152, 152, 152, 0.39);
+  border-radius: 4px;
+  text-align: center;
+  outline: none;
+}
+
+#user-email::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-family: "Inria Sans", sans-serif;
+}
+
+.prints-powered {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.prints-powered p {
+  font-family: "Inria Sans", Arial, sans-serif;
+  font-style: normal;
+  font-weight: 7;
+  font-size: 14px;
+  align-self: center;
+
+  color: #ffffff;
+}
+.status-dot {
+  width: 4px;
+  height: 4px;
+  background-color: #22c55e;
+  border-radius: 50%;
+
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  animation: pulse-green 1s infinite;
+  align-self: center;
+}
+
+@keyframes pulse-green {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+.x-link-wrapper {
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  grid-template-rows: 1fr;
+  /* background-color: red; */
+  /* justify-items: center; */
+}
+.follow-updates {
+  display: flex;
+  gap: 5px;
+}
+.follow-updates p {
+  align-self: center;
+  font-family: "Inria Sans", Arial, sans-serif;
+  font-style: normal;
+  font-weight: 7;
+  font-size: 12px;
+  color: #ffffff;
+
+  /* background-color: aqua; */
+}
+.follow-updates img {
+  width: 20px;
+}
+
+.waitlist-submit-btn.btn-success {
+  background: #c987e7 !important;
+  color: #ffffff;
+  cursor: default;
+  box-shadow: none;
+  transform: scale(1) !important;
+  opacity: 0.9;
+}
+
+.waitlist-submit-btn:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}

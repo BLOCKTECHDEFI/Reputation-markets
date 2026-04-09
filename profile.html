@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Profile page</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inria+Sans:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="js/profile.js" defer></script>
+  </head>
+  <body>
+    <div id="desktop-guard">
+      <div class="guard-content">
+        <h1>Desktop Only</h1>
+        <p>This experience is optimized strictly for desktop viewports.</p>
+        <p>Please expand your window or switch to a PC to continue.</p>
+      </div>
+    </div>
+
+    <!-- Privy-style login popup -->
+    <div id="privy-overlay" class="privy-overlay" style="display: none">
+      <div class="privy-modal">
+        <div class="privy-header">
+          <div class="privy-logo">
+            <img src="img/replogo.png" alt="Rep Logo" />
+          </div>
+          <button class="privy-close" onclick="closePrivyModal()">✕</button>
+        </div>
+        <div class="privy-body">
+          <p class="privy-title">Connect your account</p>
+          <p class="privy-sub">
+            Sign in with X to view your Rep Score and access the reputation
+            market.
+          </p>
+          <button class="privy-x-btn" onclick="confirmLogin()">
+            <img src="img/x-icon.png" alt="X" />
+            <span>Continue with X</span>
+          </button>
+          <p class="privy-disclaimer">
+            Powered by Fluent Prints &bull; Your data stays private
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scanning overlay -->
+    <div id="scanning-overlay" class="scanning-overlay" style="display: none">
+      <div class="scanning-modal">
+        <div class="scanning-logo"><img src="img/replogo.png" alt="Rep" /></div>
+        <p class="scanning-title">Scanning your reputation...</p>
+        <div class="scanning-steps">
+          <div class="scan-step" id="step-1">
+            <span class="scan-dot"></span>
+            <span>Connecting to X account</span>
+          </div>
+          <div class="scan-step" id="step-2">
+            <span class="scan-dot"></span>
+            <span>Checking Fluent Prints</span>
+          </div>
+          <div class="scan-step" id="step-3">
+            <span class="scan-dot"></span>
+            <span>Analysing content quality</span>
+          </div>
+          <div class="scan-step" id="step-4">
+            <span class="scan-dot"></span>
+            <span>Calculating Rep Score</span>
+          </div>
+        </div>
+        <div class="scanning-bar-track">
+          <div class="scanning-bar-fill" id="scanning-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page  -->
+    <div class="page-container">
+      <div class="page-grid">
+        <div class="side-nav">
+          <div class="logo-img">
+            <img src="img/replogo.png" />
+          </div>
+          <div class="tabs-socails">
+            <div class="sidebar-tabs">
+              <a
+                href="#"
+                rel="noopener noreferrer"
+                class="tab-wrapper active-green"
+              >
+                <div class="profile-icon">
+                  <img src="img/pfp-icon.png" />
+                  <p>Profile</p>
+                </div>
+              </a>
+
+              <a href="#" rel="noopener noreferrer" class="tab-wrapper"
+                ><div class="wallet-icon">
+                  <img src="img/wallet-icon.png" />
+                  <p>creator wallet</p>
+                </div></a
+              >
+
+              <a href="#" rel="noopener noreferrer" class="tab-wrapper">
+                <div class="Active-icon">
+                  <img src="img/active.png" />
+                  <div class="correct-on-vw-increase">
+                    <p>Active</p>
+                    <p>campaigns</p>
+                  </div>
+                </div></a
+              >
+
+              <a href="#" rel="noopener noreferrer" class="tab-wrapper">
+                <div class="rep-icon">
+                  <img src="img/markets.png" />
+                  <p>markets</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="login-social-section">
+              <a href="#" rel="noopener noreferrer" class="tab-wrapper"
+                ><div class="faq">
+                  <img src="img/faq.png" />
+                  <p>FAQ</p>
+                </div></a
+              >
+
+              <a
+                href="javascript:void(0)"
+                id="login-btn-wrapper"
+                class="login-wrapper"
+                onclick="simulateLogin()"
+              >
+                <div class="login-icon">
+                  <img src="img/login.png" />
+                  <p>Login / Sign up</p>
+                </div>
+              </a>
+
+              <div class="socials">
+                <a
+                  href="https://x.com/yourhandle"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><img src="img/x-icon.png"
+                /></a>
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  ><img src="img/discord-icon.png" />
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer"
+                  ><img src="img/telegram-icon4 (2).png"
+                /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prints dashboard -->
+        <div class="profile-lb">
+          <div class="profile-view">
+            <div class="profile-details">
+              <div class="pfp-name-logout-grid">
+                <div class="pfp-border-wrap">
+                  <div
+                    id="user-pfp"
+                    class="pfp-img-inner"
+                    style="background-color: #222"
+                  ></div>
+                </div>
+
+                <div class="name-logout-holder">
+                  <div class="name-holder"><p id="user-name">---</p></div>
+
+                  <div class="logout-btn">
+                    <div
+                      id="logout-btn-container"
+                      class="logout-btn-main"
+                      role="button"
+                      tabindex="0"
+                      onclick="handleLogout()"
+                      onkeydown="handleKey(event)"
+                      style="display: none"
+                    >
+                      <img src="/img/logout-btn.png" alt="Logout Icon" />
+                      <span>Logout</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="follow-and-rank">
+                <div class="following-followers-grid">
+                  <div class="follow-number">
+                    <p id="user-following" class="number-count">0</p>
+                    <p class="f-count">Following</p>
+                  </div>
+
+                  <div class="follow-number">
+                    <p id="user-followers" class="number-count">0</p>
+                    <p class="f-count">Followers</p>
+                  </div>
+                </div>
+
+                <div class="rank-number">
+                  <p class="rank">Rank:</p>
+                  <p id="user-rank" class="rank-number-lb">NA</p>
+                </div>
+              </div>
+            </div>
+            <div class="probably-human-section">
+              <div class="rep-score-and-gradient-grid">
+                <div class="rep-number">
+                  <p id="rep-score-text">Reputation score: 0%</p>
+                </div>
+
+                <div id="status-box" class="probably-human" style="opacity: 0">
+                  <div class="correct-on-vw-increase">
+                    <p>PROBABLY</p>
+                    <p>HUMAN</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="color-picked-grid">
+                <div id="rep-bar" class="color-fill" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="powered">
+            <div class="prints-powered">
+              <p>Powered by fluent prints</p>
+              <span class="status-dot"></span>
+            </div>
+          </div>
+
+          <div class="rep-lb">
+            <div class="reputation-lb"><p>CT Reputation Leaderboard</p></div>
+            <div class="reputation-leaderboard">
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>1</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>71%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>2</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/scott.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Scott</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>71%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>3</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/elliot.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Elliot</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>71%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>4</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>5</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>6</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>7</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>8</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>9</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>10</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>11</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>4</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>12</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>13</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>14</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+              <div class="rank-pfp-score-details">
+                <div class="rank-holder"><p>15</p></div>
+                <div class="pfp-name-repscore-holder-replb">
+                  <div class="tiny-pfp-replb"><img src="img/dino.png" /></div>
+                  <div class="name-repscore-replb">
+                    <div class="tiny-name-replb"><p>Dino</p></div>
+                    <div class="tiny-repscore-replb">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="probably-something"><p>Probably Human</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sevenday-lb">
+          <div class="sevenday-lb-child">
+            <div class="weekly-cont-lb">
+              <p>7D weekly contributions leaderboard</p>
+            </div>
+            <div class="seven-day-accts" id="reputation-list">
+              <div class="acct-info-div">
+                <div class="pfp-name-repscore-holder">
+                  <div class="tiny-pfp"><img src="img/dino.png" /></div>
+                  <div class="name-repscore">
+                    <div class="tiny-name"><p>Dino</p></div>
+                    <div class="tiny-repscore">
+                      <p>Repscore:</p>
+                      <p>70%</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="chart-img"><img src="img/green-chart.png" /></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
